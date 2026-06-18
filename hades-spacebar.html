@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hades Spacebar — One Stop Entertainment Destination</title>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D98A;
+    --gold-dark: #8B6914;
+    --black: #0D0D0D;
+    --black-soft: #1A1A1A;
+    --black-card: #141414;
+    --blue-dark: #0F1C35;
+    --white: #FFFFFF;
+    --white-soft: #F5F0E8;
+    --gray: #888888;
+    --gray-light: #2A2A2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── LANG TOGGLE ── */
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    gap: 4px;
+    background: rgba(13,13,13,0.85);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 4px;
+    backdrop-filter: blur(8px);
+  }
+  .lang-btn {
+    padding: 4px 12px;
+    font-size: 12px;
+    font-family: 'Arial', sans-serif;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--gray);
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(13,13,13,0.92);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-size: 20px;
+    font-family: 'Georgia', serif;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 40px 60px;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                linear-gradient(180deg, #0D0D0D 0%, #0F1C35 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-eyebrow {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero-title {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .hero-desc {
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+  }
+  .btn-gold {
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+  .hero-units {
+    display: flex;
+    gap: 40px;
+    margin-top: 72px;
+    position: relative;
+  }
+  .hero-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .hero-unit-icon { font-size: 28px; }
+  .hero-unit-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    transition: color 0.2s;
+  }
+  .hero-unit:hover .hero-unit-label { color: var(--gold); }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-full {
+    max-width: 100%;
+    padding: 100px 0;
+  }
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+  .section-eyebrow {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--gold); }
+  .section-desc {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.6);
+    max-width: 620px;
+    margin-bottom: 56px;
+  }
+  .divider-gold {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  /* ── COMPANY PROFILE ── */
+  #profile { border-top: 1px solid rgba(201,168,76,0.1); }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  .profile-card {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+  }
+  .profile-card-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .profile-card-value {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+  }
+  .profile-identity-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 56px;
+  }
+  .profile-identity-table tr {
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .profile-identity-table td {
+    padding: 14px 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .profile-identity-table td:first-child {
+    color: var(--gold);
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    width: 200px;
+    vertical-align: top;
+    padding-top: 16px;
+  }
+  .profile-identity-table td:last-child {
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ── UNITS ── */
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .unit-card {
+    background: var(--black-card);
+    padding: 40px 32px;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .unit-card:hover { border-color: rgba(201,168,76,0.4); }
+  .unit-card-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+  .unit-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .unit-card-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 24px;
+  }
+  .unit-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .unit-badge.coming { border-color: var(--gray); color: var(--gray); }
+
+  /* ── KARAOKE SECTION ── */
+  #karaoke { border-top: 1px solid rgba(201,168,76,0.1); }
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .room-card {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .room-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+  .room-gallery {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    background: var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .room-gallery-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray);
+  }
+  .room-gallery-placeholder span { font-size: 32px; }
+  .room-gallery-placeholder p {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .room-gallery-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+  }
+  .room-info { padding: 24px; }
+  .room-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .room-capacity {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .room-features {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .room-features li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .room-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .room-pricing {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 16px;
+    margin-bottom: 20px;
+  }
+  .room-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+  }
+  .room-price-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+  .room-price-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .room-book-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .room-book-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── RESTO SECTION ── */
+  #resto { border-top: 1px solid rgba(201,168,76,0.1); }
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    overflow-x: auto;
+  }
+  .menu-tab {
+    padding: 12px 28px;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-tab:hover { color: var(--white); }
+  .menu-category { display: none; }
+  .menu-category.active { display: block; }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .menu-item {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+  .menu-item:hover { border-color: rgba(201,168,76,0.3); }
+  .menu-item-info { flex: 1; }
+  .menu-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .menu-item-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .menu-item-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .menu-item-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    font-family: 'Arial', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── CONTACT / BOOKING ── */
+  #booking {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    background: linear-gradient(180deg, var(--black) 0%, var(--blue-dark) 100%);
+  }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .booking-info-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .booking-info-value {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+  .wa-buttons { display: flex; flex-direction: column; gap: 12px; }
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--white);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .wa-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .wa-btn-icon { font-size: 20px; }
+  .wa-btn-info { flex: 1; }
+  .wa-btn-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .wa-btn-number { font-size: 14px; color: var(--white); }
+  .wa-btn-arrow { color: var(--gold); font-size: 18px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 48px 40px 32px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .footer-tagline {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 24px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── GALLERY MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-content {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    max-width: 600px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .modal-subtitle {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .modal-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .modal-gallery-item {
+    aspect-ratio: 1;
+    background: var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray);
+    font-size: 24px;
+    border: 1px dashed rgba(201,168,76,0.2);
+  }
+  .modal-note {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.6;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 16px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-units { gap: 24px; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .units-grid { grid-template-columns: 1fr; }
+    .booking-grid { grid-template-columns: 1fr; gap: 40px; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .lang-toggle { top: 16px; right: 80px; }
+    footer { padding: 40px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('id')" id="btn-id">ID</button>
+  <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">HADES</a>
+  <ul class="nav-links">
+    <li><a href="#profile" data-id="nav-profile" data-en="About">Profil</a></li>
+    <li><a href="#units" data-id="nav-units" data-en="Our Units">Unit Usaha</a></li>
+    <li><a href="#karaoke" data-id="nav-karaoke" data-en="Karaoke">Karaoke TV</a></li>
+    <li><a href="#resto" data-id="nav-resto" data-en="Restaurant">Resto</a></li>
+    <li><a href="#booking" data-id="nav-booking" data-en="Book Now">Reservasi</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero" class="hero">
+  <span class="hero-eyebrow" data-id="hero-eyebrow" data-en="Palu, Central Sulawesi">Palu, Sulawesi Tengah</span>
+  <h1 class="hero-title">HADES <span>SPACEBAR</span></h1>
+  <p class="hero-subtitle" data-id="hero-sub" data-en="One Stop Entertainment Destination">One Stop Entertainment Destination</p>
+  <p class="hero-desc" data-id="hero-desc" data-en="One place, three world-class experiences. Dine, sing, and celebrate — all under one roof in the heart of Palu.">Satu tempat, tiga pengalaman berkelas. Makan enak, bernyanyi sepuasnya, dan rayakan momen terbaik — semua dalam satu kawasan di jantung Kota Palu.</p>
+  <div class="hero-cta">
+    <a href="#karaoke" class="btn-gold" data-id="cta-explore" data-en="Explore Karaoke">Lihat Karaoke</a>
+    <a href="#booking" class="btn-outline" data-id="cta-book" data-en="Book Now">Reservasi Sekarang</a>
+  </div>
+  <div class="hero-units">
+    <a href="#resto" class="hero-unit">
+      <span class="hero-unit-icon">🍽️</span>
+      <span class="hero-unit-label" data-id="unit-resto" data-en="Restaurant">Restoran</span>
+    </a>
+    <a href="#karaoke" class="hero-unit">
+      <span class="hero-unit-icon">🎤</span>
+      <span class="hero-unit-label" data-id="unit-karaoke" data-en="Karaoke TV">Karaoke TV</span>
+    </a>
+    <a href="#units" class="hero-unit">
+      <span class="hero-unit-icon">🌙</span>
+      <span class="hero-unit-label" data-id="unit-club" data-en="Club">Club</span>
+    </a>
+    <a href="#units" class="hero-unit">
+      <span class="hero-unit-icon">🍸</span>
+      <span class="hero-unit-label" data-id="unit-bar" data-en="Bar">Bar</span>
+    </a>
+    <a href="#units" class="hero-unit">
+      <span class="hero-unit-icon">🏨</span>
+      <span class="hero-unit-label" data-id="unit-hotel" data-en="Hotel">Hotel</span>
+    </a>
+  </div>
+</div>
+
+<!-- COMPANY PROFILE -->
+<section id="profile">
+  <span class="section-eyebrow" data-id="s-profile-eye" data-en="About Us">Tentang Kami</span>
+  <h2 class="section-title" data-id="s-profile-title" data-en="More Than <span>Entertainment</span>">Lebih dari Sekadar <span>Hiburan</span></h2>
+  <div class="divider-gold"></div>
+  <p class="section-desc" data-id="s-profile-desc" data-en="Hades Spacebar is Palu's premier integrated entertainment hub. We combine a modern restaurant, private karaoke rooms, and nightlife under one roof — built for everyone from families to corporate events.">Hades Spacebar adalah pusat hiburan terpadu pertama di Kota Palu yang menggabungkan restoran modern, karaoke privat, dan hiburan malam dalam satu kawasan — dirancang untuk keluarga, komunitas, dan kebutuhan event perusahaan.</p>
+
+  <div class="profile-grid">
+    <div class="profile-card">
+      <div class="profile-card-label" data-id="pc1-label" data-en="Our Vision">Visi Kami</div>
+      <div class="profile-card-value" data-id="pc1-val" data-en="To become the leading entertainment destination in Central Sulawesi — a place where every visit becomes a story worth telling.">Menjadi destinasi hiburan terdepan di Sulawesi Tengah — tempat di mana setiap kunjungan menjadi momen yang layak diceritakan.</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-card-label" data-id="pc2-label" data-en="Our Commitment">Komitmen Kami</div>
+      <div class="profile-card-value" data-id="pc2-val" data-en="Professional standards, premium facilities, and a safe, comfortable space — maintained consistently, every single day.">Standar profesional, fasilitas premium, dan ruang yang aman dan nyaman — dijaga konsisten setiap harinya.</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-card-label" data-id="pc3-label" data-en="For Everyone">Untuk Semua">Untuk Semua</div>
+      <div class="profile-card-value" data-id="pc3-val" data-en="From family dinners and birthday parties to corporate gatherings — Hades Spacebar is the flexible venue for any occasion.">Dari makan malam keluarga, ulang tahun, hingga gathering perusahaan — Hades Spacebar adalah venue fleksibel untuk semua kesempatan.</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-card-label" data-id="pc4-label" data-en="Operating Since">Beroperasi Sejak</div>
+      <div class="profile-card-value" data-id="pc4-val" data-en="November 2025 · Open daily, 12.00 – 04.00 WITA · Jl. Abdul Rahman Saleh No. 99, Palu">November 2025 · Buka setiap hari, 12.00 – 04.00 WITA · Jl. Abdul Rahman Saleh No. 99, Palu</div>
+    </div>
+  </div>
+
+  <table class="profile-identity-table">
+    <tr>
+      <td data-id="id-nama" data-en="Business Name">Nama Usaha</td>
+      <td>Hades Spacebar</td>
+    </tr>
+    <tr>
+      <td data-id="id-bidang" data-en="Business Field">Bidang Usaha</td>
+      <td data-id="id-bidang-val" data-en="Entertainment, Restaurant, Karaoke & Nightclub Services">Jasa Hiburan, Restoran, Karaoke, dan Hiburan Malam</td>
+    </tr>
+    <tr>
+      <td data-id="id-kota" data-en="City">Kota</td>
+      <td data-id="id-kota-val" data-en="Palu, Central Sulawesi">Palu, Sulawesi Tengah</td>
+    </tr>
+    <tr>
+      <td data-id="id-tahun" data-en="Established">Tahun Berdiri</td>
+      <td>November 2025</td>
+    </tr>
+    <tr>
+      <td data-id="id-jam" data-en="Operating Hours">Jam Operasional</td>
+      <td data-id="id-jam-val" data-en="Every day, 12.00 – 04.00 WITA">Setiap hari, 12.00 – 04.00 WITA</td>
+    </tr>
+    <tr>
+      <td data-id="id-alamat" data-en="Address">Alamat</td>
+      <td>Jl. Abdul Rahman Saleh No. 99, Palu, Sulawesi Tengah</td>
+    </tr>
+    <tr>
+      <td data-id="id-ig" data-en="Social Media">Media Sosial</td>
+      <td>@hades.spacebar</td>
+    </tr>
+  </table>
+</section>
+
+<!-- UNIT USAHA -->
+<div class="section-full" id="units" style="border-top: 1px solid rgba(201,168,76,0.1);">
+  <div class="section-inner">
+    <span class="section-eyebrow" data-id="s-units-eye" data-en="What We Offer">Unit Usaha</span>
+    <h2 class="section-title" data-id="s-units-title" data-en="One Destination, <span>Five Experiences</span>">Satu Kawasan, <span>Lima Pengalaman</span></h2>
+    <div class="divider-gold"></div>
+  </div>
+  <div class="section-inner">
+    <div class="units-grid">
+      <div class="unit-card">
+        <span class="unit-card-icon">🍽️</span>
+        <div class="unit-card-title" data-id="uc1-title" data-en="Restaurant">Restoran</div>
+        <div class="unit-card-desc" data-id="uc1-desc" data-en="Modern casual dining with Indonesian and international menus. From lunch meetings to family dinners — quality food in a comfortable atmosphere.">Restoran kasual modern dengan menu nusantara dan internasional. Dari makan siang bersama rekan kerja hingga dinner keluarga — makanan berkualitas di suasana yang nyaman.</div>
+        <span class="unit-badge" data-id="uc1-badge" data-en="Now Open">Buka Sekarang</span>
+      </div>
+      <div class="unit-card">
+        <span class="unit-card-icon">🎤</span>
+        <div class="unit-card-title" data-id="uc2-title" data-en="Karaoke TV">Karaoke TV</div>
+        <div class="unit-card-desc" data-id="uc2-desc" data-en="Private karaoke rooms with premium audio-visual systems. Choose from Medium Room to VIP Room — perfect for families, groups, birthdays, and corporate team-building.">Ruang karaoke privat dengan sistem audio-visual premium. Pilih dari Medium Room hingga VIP Room — cocok untuk keluarga, komunitas, ulang tahun, dan team building.</div>
+        <span class="unit-badge" data-id="uc2-badge" data-en="Now Open">Buka Sekarang</span>
+      </div>
+      <div class="unit-card">
+        <span class="unit-card-icon">🌙</span>
+        <div class="unit-card-title" data-id="uc3-title" data-en="Club & Entertainment">Club & Entertainment</div>
+        <div class="unit-card-desc" data-id="uc3-desc" data-en="Modern entertainment concept with live music performances — Palu's trusted nightlife destination with high safety and comfort standards.">Konsep hiburan modern dengan pertunjukan musik live — destinasi malam terpercaya di Palu dengan standar keamanan dan kenyamanan yang tinggi.</div>
+        <span class="unit-badge" data-id="uc3-badge" data-en="Now Open">Buka Sekarang</span>
+      </div>
+      <div class="unit-card">
+        <span class="unit-card-icon">🍸</span>
+        <div class="unit-card-title" data-id="uc4-title" data-en="Bar">Bar</div>
+        <div class="unit-card-desc" data-id="uc4-desc" data-en="A sophisticated bar experience with a curated selection of beverages — coming soon to complete the Hades ecosystem.">Pengalaman bar yang sophisticated dengan pilihan minuman yang dikurasi — segera hadir untuk melengkapi ekosistem Hades.</div>
+        <span class="unit-badge coming" data-id="uc4-badge" data-en="Coming Soon">Segera Hadir</span>
+      </div>
+      <div class="unit-card">
+        <span class="unit-card-icon">🏨</span>
+        <div class="unit-card-title" data-id="uc5-title" data-en="Hotel">Hotel</div>
+        <div class="unit-card-desc" data-id="uc5-desc" data-en="Comfortable accommodation within the Hades complex — making your entertainment experience a complete stay.">Akomodasi nyaman di dalam kompleks Hades — menjadikan pengalaman hiburanmu menjadi pengalaman menginap yang lengkap.</div>
+        <span class="unit-badge coming" data-id="uc5-badge" data-en="Coming Soon">Segera Hadir</span>
+      </div>
+      <div class="unit-card" style="background: rgba(201,168,76,0.04); border-color: rgba(201,168,76,0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+        <span style="font-size: 32px; margin-bottom: 16px; color: var(--gold);">✦</span>
+        <div style="font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7;" data-id="uc6-text" data-en="One destination — everything you need for dining, entertainment, and relaxation in Palu.">Satu kawasan — semua yang kau butuhkan untuk makan, hiburan, dan bersantai di Kota Palu.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KARAOKE TV -->
+<section id="karaoke">
+  <span class="section-eyebrow" data-id="s-kara-eye" data-en="Karaoke TV">Karaoke TV</span>
+  <h2 class="section-title" data-id="s-kara-title" data-en="Private Rooms, <span>Premium Experience</span>">Room Privat, <span>Pengalaman Premium</span></h2>
+  <div class="divider-gold"></div>
+  <p class="section-desc" data-id="s-kara-desc" data-en="Choose from our selection of private karaoke rooms — each equipped with premium audio-visual systems, YouTube Premium, and comfortable amenities.">Pilih dari berbagai tipe room karaoke privat kami — masing-masing dilengkapi sistem audio-visual premium, YouTube Premium, dan fasilitas yang nyaman.</p>
+
+  <div class="rooms-grid">
+
+    <!-- ROOM 1 -->
+    <div class="room-card">
+      <div class="room-gallery" onclick="openModal('medium')">
+        <div class="room-gallery-placeholder">
+          <span>🎤</span>
+          <p data-id="r-gallery" data-en="View Gallery">Lihat Gallery</p>
+        </div>
+        <div class="room-gallery-badge">Medium Room</div>
+      </div>
+      <div class="room-info">
+        <div class="room-name">Medium Room</div>
+        <div class="room-capacity" data-id="r1-cap" data-en="Capacity: 5 – 8 persons">Kapasitas: 5 – 8 orang</div>
+        <ul class="room-features">
+          <li data-id="r1-f1" data-en="Premium audio-visual system">Sistem audio-visual premium</li>
+          <li>YouTube Premium</li>
+          <li data-id="r1-f3" data-en="Air conditioning">AC</li>
+          <li data-id="r1-f4" data-en="Comfortable sofa seating">Sofa nyaman</li>
+          <li data-id="r1-f5" data-en="F&B service available">F&B service tersedia</li>
+        </ul>
+        <div class="room-pricing">
+          <div class="room-price-row">
+            <span class="room-price-label" data-id="r-day" data-en="Weekday">Weekday</span>
+            <span class="room-price-value">Rp 85.000 / <span data-id="r-hour" data-en="hour">jam</span></span>
+          </div>
+          <div class="room-price-row">
+            <span class="room-price-label" data-id="r-wknd" data-en="Weekend">Weekend</span>
+            <span class="room-price-value">Rp 100.000 / <span data-id="r-hour2" data-en="hour">jam</span></span>
+          </div>
+        </div>
+        <a href="https://wa.me/6281234567890?text=Halo%20Hades!%20Saya%20mau%20booking%20Medium%20Room%20Karaoke" class="room-book-btn" target="_blank" data-id="r-book" data-en="Book via WhatsApp">Booking via WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ROOM 2 -->
+    <div class="room-card">
+      <div class="room-gallery" onclick="openModal('large')">
+        <div class="room-gallery-placeholder">
+          <span>🎤</span>
+          <p data-id="r-gallery2" data-en="View Gallery">Lihat Gallery</p>
+        </div>
+        <div class="room-gallery-badge">Large Room</div>
+      </div>
+      <div class="room-info">
+        <div class="room-name">Large Room</div>
+        <div class="room-capacity" data-id="r2-cap" data-en="Capacity: 8 – 15 persons">Kapasitas: 8 – 15 orang</div>
+        <ul class="room-features">
+          <li data-id="r2-f1" data-en="Large screen LED display">Layar LED besar</li>
+          <li>YouTube Premium</li>
+          <li data-id="r2-f3" data-en="Premium sound system">Sound system premium</li>
+          <li data-id="r2-f4" data-en="Comfortable sofa seating">Sofa nyaman kapasitas besar</li>
+          <li data-id="r2-f5" data-en="F&B service available">F&B service tersedia</li>
+        </ul>
+        <div class="room-pricing">
+          <div class="room-price-row">
+            <span class="room-price-label" data-id="r2-day" data-en="Weekday">Weekday</span>
+            <span class="room-price-value">Rp 120.000 / <span data-id="r2-hour" data-en="hour">jam</span></span>
+          </div>
+          <div class="room-price-row">
+            <span class="room-price-label" data-id="r2-wknd" data-en="Weekend">Weekend</span>
+            <span class="room-price-value">Rp 150.000 / <span data-id="r2-hour2" data-en="hour">jam</span></span>
+          </div>
+        </div>
+        <a href="https://wa.me/6281234567890?text=Halo%20Hades!%20Saya%20mau%20booking%20Large%20Room%20Karaoke" class="room-book-btn" target="_blank" data-id="r2-book" data-en="Book via WhatsApp">Booking via WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ROOM 3: VIP -->
+    <div class="room-card">
+      <div class="room-gallery" onclick="openModal('vip')">
+        <div class="room-gallery-placeholder">
+          <span>👑</span>
+          <p data-id="r-gallery3" data-en="View Gallery">Lihat Gallery</p>
+        </div>
+        <div class="room-gallery-badge">VIP Room</div>
+      </div>
+      <div class="room-info">
+        <div class="room-name">VIP Room</div>
+        <div class="room-capacity" data-id="r3-cap" data-en="Capacity: 10 – 20 persons">Kapasitas: 10 – 20 orang</div>
+        <ul class="room-features">
+          <li data-id="r3-f1" data-en="Ultra HD screen & surround sound">Layar Ultra HD & surround sound</li>
+          <li>YouTube Premium</li>
+          <li data-id="r3-f3" data-en="VIP lounge & bar area">Area lounge & bar VIP</li>
+          <li data-id="r3-f4" data-en="Dedicated F&B service">F&B service dedicated</li>
+          <li data-id="r3-f5" data-en="Decoration available on request">Dekorasi tersedia (request)</li>
+        </ul>
+        <div class="room-pricing">
+          <div class="room-price-row">
+            <span class="room-price-label" data-id="r3-day" data-en="Weekday">Weekday</span>
+            <span class="room-price-value">Rp 200.000 / <span data-id="r3-hour" data-en="hour">jam</span></span>
+          </div>
+          <div class="room-price-row">
+            <span class="room-price-label" data-id="r3-wknd" data-en="Weekend">Weekend</span>
+            <span class="room-price-value">Rp 250.000 / <span data-id="r3-hour2" data-en="hour">jam</span></span>
+          </div>
+        </div>
+        <a href="https://wa.me/6281234567890?text=Halo%20Hades!%20Saya%20mau%20booking%20VIP%20Room%20Karaoke" class="room-book-btn" target="_blank" data-id="r3-book" data-en="Book via WhatsApp">Booking via WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESTO MENU -->
+<section id="resto">
+  <span class="section-eyebrow" data-id="s-resto-eye" data-en="Restaurant">Restoran</span>
+  <h2 class="section-title" data-id="s-resto-title" data-en="Our <span>Menu</span>">Menu <span>Kami</span></h2>
+  <div class="divider-gold"></div>
+  <p class="section-desc" data-id="s-resto-desc" data-en="From signature Indonesian dishes to international favorites — crafted for every taste, served with care.">Dari hidangan nusantara signature hingga menu internasional favorit — dibuat untuk setiap selera, disajikan dengan sepenuh hati.</p>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="switchTab('makanan')" data-id="tab-food" data-en="Main Course">Makanan</button>
+    <button class="menu-tab" onclick="switchTab('minuman')" data-id="tab-drink" data-en="Beverages">Minuman</button>
+    <button class="menu-tab" onclick="switchTab('paket')" data-id="tab-package" data-en="Packages">Paket Promo</button>
+  </div>
+
+  <!-- MAKANAN -->
+  <div class="menu-category active" id="cat-makanan">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Tuna Woku</div>
+          <div class="menu-item-desc" data-id="m1-desc" data-en="Fresh tuna in aromatic Manado spices">Tuna segar dimasak dengan rempah Manado yang kaya aroma</div>
+          <span class="menu-item-badge">Best Seller</span>
+        </div>
+        <div class="menu-item-price">Rp 65.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Ayam Woku</div>
+          <div class="menu-item-desc" data-id="m2-desc" data-en="Chicken in traditional Manado woku spices">Ayam dengan bumbu woku tradisional khas Manado</div>
+          <span class="menu-item-badge">Best Seller</span>
+        </div>
+        <div class="menu-item-price">Rp 55.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Nasi Goreng Hades</div>
+          <div class="menu-item-desc" data-id="m3-desc" data-en="Hades signature fried rice with special seasoning">Nasi goreng signature Hades dengan bumbu rahasia</div>
+          <span class="menu-item-badge">Signature</span>
+        </div>
+        <div class="menu-item-price">Rp 45.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Spaghetti Aglio Olio</div>
+          <div class="menu-item-desc" data-id="m4-desc" data-en="Classic Italian pasta with garlic and olive oil">Pasta Italia klasik dengan bawang putih dan minyak zaitun</div>
+        </div>
+        <div class="menu-item-price">Rp 55.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Perkedel Jagung</div>
+          <div class="menu-item-desc" data-id="m5-desc" data-en="Crispy corn fritter, perfect as a side dish">Perkedel jagung crispy, cocok sebagai pendamping</div>
+        </div>
+        <div class="menu-item-price">Rp 25.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Chicken Skin</div>
+          <div class="menu-item-desc" data-id="m6-desc" data-en="Crispy fried chicken skin with special seasoning">Kulit ayam goreng crispy dengan bumbu spesial</div>
+          <span class="menu-item-badge">Favorite</span>
+        </div>
+        <div class="menu-item-price">Rp 30.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Singkong Crispy</div>
+          <div class="menu-item-desc" data-id="m7-desc" data-en="Crispy cassava chips, lightly seasoned">Singkong goreng crispy dengan taburan bumbu ringan</div>
+        </div>
+        <div class="menu-item-price">Rp 25.000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINUMAN -->
+  <div class="menu-category" id="cat-minuman">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Iced Lychee Tea</div>
+          <div class="menu-item-desc" data-id="d1-desc" data-en="Refreshing iced tea with lychee flavor">Teh dingin segar dengan cita rasa leci</div>
+          <span class="menu-item-badge">Best Seller</span>
+        </div>
+        <div class="menu-item-price">Rp 25.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Gula Aren Coffee</div>
+          <div class="menu-item-desc" data-id="d2-desc" data-en="Cold brew coffee with palm sugar sweetness">Kopi cold brew dengan manisnya gula aren asli</div>
+          <span class="menu-item-badge">Signature</span>
+        </div>
+        <div class="menu-item-price">Rp 30.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Mineral Water</div>
+          <div class="menu-item-desc" data-id="d3-desc" data-en="Fresh mineral water">Air mineral segar</div>
+        </div>
+        <div class="menu-item-price">Rp 10.000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAKET PROMO -->
+  <div class="menu-category" id="cat-paket">
+    <div class="menu-grid">
+      <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: flex-start; margin-bottom: 12px;">
+          <div class="menu-item-name" data-id="p1-name" data-en="Package 1 — Woku Lovers">Paket 1 — Woku Lovers</div>
+          <div class="menu-item-price">Rp 88.000</div>
+        </div>
+        <div class="menu-item-desc" data-id="p1-desc" data-en="Choose: Tuna Woku / Chicken Woku + Corn Fritter + Choice of drink. Valid daily 12.00 – 17.00 WITA until June 30, 2026.">Pilih: Tuna Woku / Ayam Woku + Perkedel Jagung + Pilihan minuman. Berlaku setiap hari 12.00 – 17.00 WITA s/d 30 Juni 2026.</div>
+        <span class="menu-item-badge">Lunch Promo</span>
+      </div>
+      <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: flex-start; margin-bottom: 12px;">
+          <div class="menu-item-name" data-id="p2-name" data-en="Package 2 — Italian Mood">Paket 2 — Italian Mood</div>
+          <div class="menu-item-price">Rp 88.000</div>
+        </div>
+        <div class="menu-item-desc" data-id="p2-desc" data-en="Spaghetti Aglio Olio + Chicken Skin + Choice of drink. Valid daily 12.00 – 17.00 WITA until June 30, 2026.">Spaghetti Aglio Olio + Chicken Skin + Pilihan minuman. Berlaku setiap hari 12.00 – 17.00 WITA s/d 30 Juni 2026.</div>
+        <span class="menu-item-badge">Lunch Promo</span>
+      </div>
+      <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: flex-start; margin-bottom: 12px;">
+          <div class="menu-item-name" data-id="p3-name" data-en="Package 3 — Spicy Hit">Paket 3 — Pedas Nendang</div>
+          <div class="menu-item-price">Rp 88.000</div>
+        </div>
+        <div class="menu-item-desc" data-id="p3-desc" data-en="Hades Fried Rice + Crispy Cassava + Choice of drink. Valid daily 12.00 – 17.00 WITA until June 30, 2026.">Nasi Goreng Hades + Singkong Crispy + Pilihan minuman. Berlaku setiap hari 12.00 – 17.00 WITA s/d 30 Juni 2026.</div>
+        <span class="menu-item-badge">Lunch Promo</span>
+      </div>
+      <div class="menu-item" style="flex-direction: column; align-items: flex-start;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: flex-start; margin-bottom: 12px;">
+          <div class="menu-item-name" data-id="p4-name" data-en="Family Package">Family Package</div>
+          <div class="menu-item-price">Rp 280.000++ / pax</div>
+        </div>
+        <div class="menu-item-desc" data-id="p4-desc" data-en="Family Menu + Drinks + Coffee Break + Decoration + FREE 2 Hours VIP Karaoke Room. 20% discount for extra time. 10% discount on F&B transactions.">Family Menu + Drinks + Coffee Break + Dekorasi + FREE 2 Jam VIP Room Karaoke. Diskon 20% extra time. Diskon 10% transaksi F&B.</div>
+        <span class="menu-item-badge">Family Package</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING / CONTACT -->
+<section id="booking">
+  <span class="section-eyebrow" data-id="s-book-eye" data-en="Reservations">Reservasi</span>
+  <h2 class="section-title" data-id="s-book-title" data-en="Ready to Visit <span>Hades?</span>">Siap Datang ke <span>Hades?</span></h2>
+  <div class="divider-gold"></div>
+
+  <div class="booking-grid">
+    <div>
+      <div class="booking-info-label" data-id="b-addr-label" data-en="Location">Lokasi</div>
+      <div class="booking-info-value">Jl. Abdul Rahman Saleh No. 99<br>Palu, Sulawesi Tengah</div>
+
+      <div class="booking-info-label" data-id="b-hours-label" data-en="Operating Hours">Jam Operasional</div>
+      <div class="booking-info-value" data-id="b-hours-val" data-en="Every day · 12.00 – 04.00 WITA">Setiap hari · 12.00 – 04.00 WITA</div>
+
+      <div class="booking-info-label" data-id="b-ig-label" data-en="Social Media">Media Sosial</div>
+      <div class="booking-info-value">Instagram & TikTok: @hades.spacebar</div>
+    </div>
+
+    <div>
+      <div class="booking-info-label" data-id="b-wa-label" data-en="Book via WhatsApp">Booking via WhatsApp</div>
+      <div class="wa-buttons">
+        <a href="https://wa.me/6281234567890?text=Halo%20Hades!%20Saya%20mau%20reservasi%20Restoran" class="wa-btn" target="_blank">
+          <span class="wa-btn-icon">🍽️</span>
+          <div class="wa-btn-info">
+            <div class="wa-btn-label" data-id="wa1-label" data-en="Restaurant">Restoran</div>
+            <div class="wa-btn-number">+62 812-3456-7890</div>
+          </div>
+          <span class="wa-btn-arrow">→</span>
+        </a>
+        <a href="https://wa.me/6281234567891?text=Halo%20Hades!%20Saya%20mau%20booking%20Karaoke" class="wa-btn" target="_blank">
+          <span class="wa-btn-icon">🎤</span>
+          <div class="wa-btn-info">
+            <div class="wa-btn-label" data-id="wa2-label" data-en="Karaoke TV">Karaoke TV</div>
+            <div class="wa-btn-number">+62 812-3456-7891</div>
+          </div>
+          <span class="wa-btn-arrow">→</span>
+        </a>
+        <a href="https://wa.me/6281234567892?text=Halo%20Hades!%20Saya%20mau%20tanya%20info%20event" class="wa-btn" target="_blank">
+          <span class="wa-btn-icon">🏢</span>
+          <div class="wa-btn-info">
+            <div class="wa-btn-label" data-id="wa3-label" data-en="Corporate Event">Corporate Event</div>
+            <div class="wa-btn-number">+62 812-3456-7892</div>
+          </div>
+          <span class="wa-btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HADES SPACEBAR</div>
+  <div class="footer-tagline" data-id="ft-tagline" data-en="One Stop Entertainment Destination">One Stop Entertainment Destination</div>
+  <div class="footer-links">
+    <a href="#profile" data-id="ft-about" data-en="About">Profil</a>
+    <a href="#karaoke" data-id="ft-kara" data-en="Karaoke TV">Karaoke TV</a>
+    <a href="#resto" data-id="ft-resto" data-en="Restaurant">Restoran</a>
+    <a href="#booking" data-id="ft-book" data-en="Book Now">Reservasi</a>
+  </div>
+  <div class="footer-copy">© 2025 Hades Spacebar · Palu, Sulawesi Tengah · @hades.spacebar</div>
+</footer>
+
+<!-- GALLERY MODAL -->
+<div class="modal-overlay" id="galleryModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-room-name">Medium Room</div>
+    <div class="modal-subtitle" id="modal-room-type">Karaoke TV — Hades Spacebar</div>
+    <div class="modal-gallery-grid">
+      <div class="modal-gallery-item">📸</div>
+      <div class="modal-gallery-item">📸</div>
+      <div class="modal-gallery-item">📸</div>
+      <div class="modal-gallery-item">📸</div>
+      <div class="modal-gallery-item">📸</div>
+      <div class="modal-gallery-item">📸</div>
+    </div>
+    <div class="modal-note" data-id="modal-note" data-en="Photos will be displayed here after upload. Contact us via WhatsApp to see full room details.">Foto akan ditampilkan di sini setelah diupload. Hubungi kami via WhatsApp untuk melihat detail room lengkap.</div>
+  </div>
+</div>
+
+<script>
+  // ── LANGUAGE SYSTEM ──
+  let currentLang = 'id';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-id]').forEach(el => {
+      const text = el.getAttribute('data-' + lang);
+      if (text) el.innerHTML = text;
+    });
+  }
+
+  // ── MENU TABS ──
+  function switchTab(cat) {
+    document.querySelectorAll('.menu-tab').forEach((tab, i) => {
+      tab.classList.remove('active');
+    });
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+
+    const tabMap = { makanan: 0, minuman: 1, paket: 2 };
+    document.querySelectorAll('.menu-tab')[tabMap[cat]].classList.add('active');
+    document.getElementById('cat-' + cat).classList.add('active');
+  }
+
+  // ── GALLERY MODAL ──
+  const roomNames = {
+    medium: 'Medium Room',
+    large: 'Large Room',
+    vip: 'VIP Room'
+  };
+
+  function openModal(roomType) {
+    document.getElementById('modal-room-name').textContent = roomNames[roomType];
+    document.getElementById('galleryModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('galleryModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('galleryModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── SMOOTH NAV HIGHLIGHT ──
+  const sections = document.querySelectorAll('section, div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
